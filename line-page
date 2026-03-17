@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>公式LINE 友だち登録</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans",
+        "Yu Gothic", "Meiryo", sans-serif;
+      background: #f7f7f7;
+      color: #222;
+    }
+
+    .wrap {
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+      text-align: center;
+      background: #fff;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+
+    .profile-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 999px;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto 20px;
+      border: 4px solid #f1f1f1;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin: 0 0 10px;
+      line-height: 1.5;
+    }
+
+    .sub {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 28px;
+      line-height: 1.8;
+    }
+
+    .line-btn {
+      display: inline-block;
+      width: 100%;
+      box-sizing: border-box;
+      background: #06c755;
+      color: #fff;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 16px 20px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+
+    .or {
+      margin: 18px 0;
+      color: #777;
+      font-size: 15px;
+    }
+
+    .card {
+      background: #fafafa;
+      border: 1px solid #e8e8e8;
+      border-radius: 16px;
+      padding: 20px 16px;
+      margin-top: 18px;
+      text-align: left;
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      text-align: center;
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      color: #555;
+      line-height: 1.8;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .line-id-box {
+      background: #fff;
+      border: 1px dashed #cfcfcf;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .copy-btn, .save-btn {
+      display: inline-block;
+      width: 100%;
+      box-sizing: border-box;
+      background: #111;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 15px;
+      cursor: pointer;
+      margin-bottom: 14px;
+      text-decoration: none;
+    }
+
+    ol {
+      margin: 0;
+      padding-left: 20px;
+      color: #444;
+      line-height: 1.9;
+      font-size: 14px;
+    }
+
+    .qr-img {
+      width: 220px;
+      max-width: 100%;
+      display: block;
+      margin: 14px auto;
+      border-radius: 12px;
+      border: 1px solid #e5e5e5;
+      background: #fff;
+    }
+
+    .note {
+      margin-top: 28px;
+      font-size: 14px;
+      line-height: 1.8;
+      color: #444;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <img src="profile.jpg" alt="プロフィール写真" class="profile-img" />
+
+    <h1>公式LINEはこちら</h1>
+    <div class="sub">
+      皆さんとお話しするのを<br>
+      楽しみにしています
+    </div>
+
+    <a class="line-btn" href="https://lin.ee/lLkakiq" target="_blank" rel="noopener noreferrer">
+      友だち追加する
+    </a>
+
+    <div class="or">または</div>
+
+    <div class="card">
+      <h2>LINE IDで追加</h2>
+      <p>LINEアプリの検索からも追加できます</p>
+
+      <div class="line-id-box" id="lineId">@773ybyrn</div>
+
+      <button class="copy-btn" onclick="copyLineId()">LINE IDをコピー</button>
+
+      <ol>
+        <li>LINEアプリを開く</li>
+        <li>ホーム右上の「友だち追加」を押す</li>
+        <li>「検索」を押す</li>
+        <li>「@773ybyrn」を入力して追加する</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>QRコードで追加</h2>
+      <p>直接読み取るか、保存して追加できます</p>
+
+      <img src="line-qr.png" alt="LINE QRコード" class="qr-img">
+
+      <a class="save-btn" href="line-qr.png" download>QRコードを保存する</a>
+
+      <ol>
+        <li>LINEアプリを開く</li>
+        <li>「友だち追加」→「QRコード」を押す</li>
+        <li>このQRコードを読み取る</li>
+        <li>読み取れない場合は保存画像から追加する</li>
+      </ol>
+    </div>
+
+    <div class="note">
+      追加後にひとこと送っていただけると<br>
+      スムーズにご案内できます。
+    </div>
+  </div>
+
+  <script>
+    function copyLineId() {
+      const text = document.getElementById("lineId").innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("LINE IDをコピーしました");
+      });
+    }
+  </script>
+</body>
+</html>
